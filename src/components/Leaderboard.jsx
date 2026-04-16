@@ -60,7 +60,7 @@ export default function Leaderboard({ board, loading, onBack, onPlay }) {
             borderColor: i === 0 ? '#f5c842' : i === 1 ? '#b0b0b0' : i === 2 ? '#cd7f32' : '#eee',
           }}>
             <div style={s.rank}>{MEDALS[i] || `#${i + 1}`}</div>
-            <PlayerAvatar avatarStr={e.avatar} size={34} />
+            <PlayerAvatar avatarStr={e.avatar} size={30} />
             <div style={s.nameCol}>
               <div style={s.name}>{e.player_name}</div>
               <div style={s.detail}>
@@ -100,9 +100,9 @@ const s = {
   title: { fontSize: '1.1rem', fontWeight: 900, letterSpacing: '-.3px' },
   sub:   { fontSize: '.72rem', color: '#7a9080', marginTop: 1 },
   list: {
-    flex: 1, overflowY: 'auto', padding: '12px 14px',
-    display: 'flex', flexDirection: 'column', gap: 7,
-    maxWidth: 560, width: '100%', margin: '0 auto',
+    flex: 1, overflowY: 'auto', padding: '10px 10px',
+    display: 'flex', flexDirection: 'column', gap: 6,
+    maxWidth: 560, width: '100%', margin: '0 auto', minWidth: 0,
   },
   empty: {
     textAlign: 'center', padding: '48px 0', color: '#aaa',
@@ -110,16 +110,16 @@ const s = {
     alignItems: 'center', gap: 10,
   },
   row: {
-    display: 'flex', alignItems: 'center', gap: 10,
-    padding: '10px 12px', borderRadius: 12,
+    display: 'flex', alignItems: 'center', gap: 8,
+    padding: '10px 10px', borderRadius: 12,
     border: '1.5px solid #eee',
-    transition: 'transform .1s',
+    overflow: 'hidden', minWidth: 0,
   },
-  rank:    { fontSize: '1rem', fontWeight: 900, width: 28, textAlign: 'center', flexShrink: 0 },
-  nameCol: { flex: 1, minWidth: 0 },
-  name:    { fontSize: '.84rem', fontWeight: 700, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
-  detail:  { fontSize: '.65rem', color: '#7a9080', marginTop: 2 },
-  pts:     { fontSize: '.95rem', fontWeight: 900, color: '#2d7a4f', whiteSpace: 'nowrap' },
+  rank:    { fontSize: '.9rem', fontWeight: 900, width: 24, textAlign: 'center', flexShrink: 0 },
+  nameCol: { flex: 1, minWidth: 0, overflow: 'hidden' },
+  name:    { fontSize: '.82rem', fontWeight: 700, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+  detail:  { fontSize: '.6rem', color: '#7a9080', marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' },
+  pts:     { fontSize: '.85rem', fontWeight: 900, color: '#2d7a4f', whiteSpace: 'nowrap', flexShrink: 0, marginLeft: 4 },
   btnGreen: {
     background: '#2d7a4f', color: '#fff', border: 'none',
     borderRadius: 99, padding: '8px 16px', fontSize: '.8rem',
