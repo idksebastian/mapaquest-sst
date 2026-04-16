@@ -8,7 +8,6 @@ import { Icon, Avatar } from './components/ZoneIcon'
 import MinigameEngine from './components/MinigameEngine'
 import Joystick from './components/Joystick'
 import Leaderboard from './components/Leaderboard'
-import MindMap from './components/MindMap'
 
 // ── AVATAR SELECTOR ───────────────────────────────────────────
 function AvatarPicker({ selected, onChange }) {
@@ -230,12 +229,33 @@ export default function App() {
           padding: '20px 16px 0',
           display: 'flex', flexDirection: 'column', gap: 14,
         }}>
-          {/* Mind map */}
-          <MindMap
-            completedZones={G.completedZones}
-            playerName={G.playerName}
-            score={G.score}
-          />
+          {/* Mapa mental institucional */}
+          <div style={{ display:'flex', flexDirection:'column', gap:10 }}>
+            <img
+              src="/mapa-mental.jpeg"
+              alt="Mapa Mental Integrado SST-MA"
+              style={{
+                width: '100%', borderRadius: 14,
+                border: '1.5px solid #dde8d8',
+                boxShadow: '0 4px 20px rgba(0,0,0,.08)',
+                display: 'block',
+              }}
+            />
+            <a
+              href="/mapa-mental.jpeg"
+              download="mapa-mental-sst-ma.jpg"
+              style={{
+                display:'flex', alignItems:'center', justifyContent:'center', gap:8,
+                width:'100%', padding:'12px',
+                background:'#fff', border:'2px solid #2d7a4f', borderRadius:10,
+                color:'#2d7a4f', fontFamily:'inherit',
+                fontSize:'.88rem', fontWeight:800,
+                textDecoration:'none',
+              }}
+            >
+              ⬇ Descargar mapa mental (.jpg)
+            </a>
+          </div>
 
           {/* Action buttons */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
